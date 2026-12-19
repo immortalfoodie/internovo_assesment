@@ -168,6 +168,7 @@
         flags.push({ priority:2, title:`Day ${row.day}: Pending review`, detail:"Leads awaiting status", value:`${row.pending} lead${row.pending === 1 ? "" : "s"}` });
       }
     });
+    flags.sort((a, b) => a.priority - b.priority);
     document.getElementById("flag-list").innerHTML = flags.map(flag => `
       <div class="flag">
         <span class="flag-dot"></span>
