@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alpha 2BHK Campaign Review</title>
+  <style>
+    :root {
+      --ink:#172033; --muted:#68738a; --line:#e5e9f2; --panel:#fff;
+      --blue:#3157d5; --blue-soft:#eef2ff; --amber:#b96814; --amber-soft:#fff5df;
+      --red:#b43c46; --green:#23745a; --green-soft:#edf8f3; --page:#f4f6fb;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Inter,"Segoe UI",Arial,sans-serif; color:var(--ink); background:var(--page); }
+    .shell { max-width:1180px; margin:0 auto; padding:28px 24px 48px; }
+    header { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; margin-bottom:22px; }
+    .eyebrow { color:var(--blue); font-size:12px; font-weight:800; letter-spacing:.11em; text-transform:uppercase; margin-bottom:7px; }
+    h1 { margin:0; font-size:clamp(26px,4vw,38px); letter-spacing:-.03em; }
+    .status { display:inline-flex; align-items:center; gap:8px; margin-top:6px; padding:8px 11px; border:1px solid #ffd79d; border-radius:999px; background:var(--amber-soft); color:#80501d; font-size:13px; font-weight:800; white-space:nowrap; }
+    .status::before { content:""; width:8px; height:8px; border-radius:50%; background:#dc8a28; }
+    .grid { display:grid; grid-template-columns:repeat(12,1fr); gap:16px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:0 8px 24px rgba(27,39,71,.04); }
+    .metrics { grid-column:span 8; display:grid; grid-template-columns:repeat(4,1fr); }
+    .metric { padding:20px; border-right:1px solid var(--line); }
+    .metric:last-child { border-right:0; }
+    .metric-label { color:var(--muted); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; }
+    .metric-value { margin-top:8px; font-size:25px; font-weight:850; }
+    .metric-sub { margin-top:5px; color:var(--muted); font-size:12px; }
+    .diagnosis { grid-column:span 4; padding:18px 20px; }
+    .card-title { margin:0 0 12px; font-size:14px; }
+    .diagnosis p { margin:0; line-height:1.55; font-size:14px; }
+    .support { color:var(--green); font-weight:800; }
+    .unknown { color:var(--amber); font-weight:800; }
+    .section { margin-top:22px; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:10px; }
+    .section-head h2 { margin:0; font-size:18px; }
+    .filter { display:flex; padding:3px; border:1px solid var(--line); border-radius:9px; background:#fff; }
+    .filter button { border:0; border-radius:7px; background:transparent; color:var(--muted); padding:7px 10px; font:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+    .filter button.active { background:var(--ink); color:#fff; }
+    .recommendations { grid-column:span 12; overflow:hidden; }
+    table { width:100%; border-collapse:collapse; }
+    th { padding:12px 14px; background:#fafbfe; border-bottom:1px solid var(--line); color:var(--muted); text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+    td { padding:16px 14px; border-bottom:1px solid var(--line); font-size:13px; vertical-align:top; line-height:1.42; }
+    tr:last-child td { border-bottom:0; }
+    .priority { display:inline-grid; place-items:center; width:29px; height:29px; border-radius:8px; background:var(--blue-soft); color:var(--blue); font-weight:900; }
+    .change-name { font-weight:850; }
+    .pill { display:inline-block; margin-top:6px; padding:4px 7px; border-radius:999px; background:var(--green-soft); color:var(--green); font-size:11px; font-weight:800; }
+    .pill.approval { background:var(--amber-soft); color:var(--amber); }
+    .flags { grid-column:span 5; padding:16px; }
+    .plan { grid-column:span 7; padding:16px; }
+    .flag-list { display:grid; gap:8px; }
+    .flag { display:grid; grid-template-columns:9px 1fr auto; align-items:center; gap:10px; padding:10px; border:1px solid var(--line); border-radius:9px; font-size:13px; }
+    .flag-dot { width:9px; height:9px; border-radius:50%; background:var(--red); }
+    .flag strong { display:block; }
+    .flag small { color:var(--muted); }
+    .flag-value { color:var(--red); font-weight:900; white-space:nowrap; }
+    .timeline { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .step { min-height:118px; padding:13px; border:1px solid var(--line); border-radius:9px; }
+    .step-num { display:inline-grid; place-items:center; width:24px; height:24px; margin-bottom:8px; border-radius:50%; background:var(--blue); color:#fff; font-size:11px; font-weight:900; }
+    .step strong { display:block; margin-bottom:5px; font-size:13px; }
+    .step p { margin:0; color:var(--muted); font-size:12px; line-height:1.45; }
+    .hidden { display:none!important; }
+    @media (max-width:860px) {
+      .metrics,.diagnosis,.flags,.plan { grid-column:span 12; }
+      .metrics { grid-template-columns:repeat(2,1fr); }
+      .metric:nth-child(2) { border-right:0; }
+      .metric:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+      .timeline { grid-template-columns:1fr; }
+      .recommendations { overflow-x:auto; }
+      table { min-width:820px; }
+    }
+    @media (max-width:560px) {
+      .shell { padding:20px 12px 36px; }
+      header { flex-direction:column; }
+      .metrics { grid-template-columns:1fr 1fr; }
+      .metric { padding:15px; }
+      .metric-value { font-size:21px; }
+      .section-head { align-items:flex-start; flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <div class="eyebrow">Campaign optimisation / Alpha 2BHK</div>
+        <h1>Performance review</h1>
+      </div>
+      <div class="status">CPQL deteriorating</div>
+    </header>
+
+    <div class="grid">
+      <section class="card metrics" aria-label="Campaign summary">
+        <div class="metric"><div class="metric-label">Spend</div><div class="metric-value">₹24k</div><div class="metric-sub">₹8k / day</div></div>
+        <div class="metric"><div class="metric-label">CTR</div><div class="metric-value">1.5%</div><div class="metric-sub">Day 3 · down from 2.0%</div></div>
+        <div class="metric"><div class="metric-label">Frequency</div><div class="metric-value">3.1x</div><div class="metric-sub">Day 3 · up from 1.8x</div></div>
+        <div class="metric"><div class="metric-label">CPQL</div><div class="metric-value">₹4,000</div><div class="metric-sub">Day 3 · up 150%</div></div>
+      </section>
+      <aside class="card diagnosis">
+        <h2 class="card-title">Likely diagnosis</h2>
+        <p><span class="support">Supported:</span> falling CTR and rising frequency point to creative fatigue after 21 days; lead quality is also falling.</p>
+        <p style="margin-top:7px"><span class="unknown">Still unproven:</span> audience saturation and sales/CRM review delays.</p>
+      </aside>
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Recommended changes</h2>
+        <div class="filter" aria-label="Filter recommendations">
+          <button class="active" type="button" data-filter="all">All changes</button>
+          <button type="button" data-filter="approval">Senior approval</button>
+        </div>
+      </div>
+      <div class="card recommendations">
+        <table>
+          <thead><tr><th>Priority</th><th>Change</th><th>Expected effect</th><th>Main risk</th><th>Reversible?</th><th>Approver</th></tr></thead>
+          <tbody>
+            <tr data-requires="approval">
+              <td><span class="priority">1</span></td>
+              <td><span class="change-name">Refresh and rotate the main creative</span><br><span class="pill approval">Senior approval</span></td>
+              <td>Improve CTR and restore engagement; reduce CPQL.</td>
+              <td>New creative may underperform or leave reach/volume unstable.</td>
+              <td>Yes — pause or revert variants.</td>
+              <td>Aarti — Marketing Head</td>
+            </tr>
+            <tr data-requires="none">
+              <td><span class="priority">2</span></td>
+              <td><span class="change-name">Clear pending leads and set a same-day review SLA</span><br><span class="pill">No budget change</span></td>
+              <td>Restore clean qualification data and increase follow-up speed.</td>
+              <td>Possible classification errors if records are rushed.</td>
+              <td>Yes — process change only.</td>
+              <td>No campaign approval required</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid section">
+      <section class="card flags">
+        <h2 class="card-title">Automated flags</h2>
+        <div id="flag-list" class="flag-list"></div>
+      </section>
+      <section class="card plan">
+        <h2 class="card-title">What I would do in 3 days</h2>
+        <div class="timeline">
+          <div class="step"><span class="step-num">1</span><strong>Today</strong><p>Refresh the creative after approval and clear pending lead statuses.</p></div>
+          <div class="step"><span class="step-num">2</span><strong>Do not do</strong><p>Do not increase spend or change audience/targeting without evidence.</p></div>
+          <div class="step"><span class="step-num">3</span><strong>Measure</strong><p>In 3 days, success is lower CPQL plus stable/recovering CTR and frequency.</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const data = [
+      { day:1, spend:8000, qualified:5, pending:1 },
+      { day:2, spend:8000, qualified:3, pending:2 },
+      { day:3, spend:8000, qualified:2, pending:2 }
+    ];
+    const flags = [];
+    data.forEach(row => {
+      const cpql = row.qualified > 0 ? row.spend / row.qualified : null;
+      if (cpql !== null && cpql > 3000) {
+        flags.push({ priority:1, title:`Day ${row.day}: High CPQL`, detail:"CPQL above ₹3,000", value:`₹${cpql.toLocaleString("en-IN")}` });
+      }
+      if (row.pending > 0) {
+        flags.push({ priority:2, title:`Day ${row.day}: Pending review`, detail:"Leads awaiting status", value:`${row.pending} lead${row.pending === 1 ? "" : "s"}` });
+      }
+    });
+    document.getElementById("flag-list").innerHTML = flags.map(flag => `
+      <div class="flag">
+        <span class="flag-dot"></span>
+        <div><strong>${flag.title}</strong><small>${flag.detail}</small></div>
+        <span class="flag-value">${flag.value}</span>
+      </div>
+    `).join("");
+    document.querySelectorAll(".filter button").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter button").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const filter = button.dataset.filter;
+        document.querySelectorAll("tbody tr").forEach(row => {
+          row.classList.toggle("hidden", filter === "approval" && row.dataset.requires !== "approval");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
